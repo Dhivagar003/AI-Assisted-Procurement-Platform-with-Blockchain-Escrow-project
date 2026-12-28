@@ -1,0 +1,147 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  Outlet,
+  Link,
+  createRootRouteWithContext,
+  useRouter,
+  useRouterState,
+  HeadContent,
+  Scripts,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
+import { useEffect, useRef, type ReactNode } from "react";
+import { useEnterOnChange } from "@/lib/motion";
+
+import appCss from "../styles.css?url";
+import { Toaster } from "@/components/ui/sonner";
+import { SessionProvider } from '@/components/session-provider';
+import { ConfirmProvider } from '@/components/portal/confirm';
+import { StepUpProvider } from '@/components/security/step-up';
+import { installInputModality } from '@/lib/input-modality';
+
+function NotFoundComponent() {
+  return (
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-7xl font-bold text-foreground">404</h1>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          The page you're looking for doesn't exist or has been moved.
+        </p>
+        <div className="mt-6">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+          >
+            Go home
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  console.error(error);
+  const router = useRouter();
+
+  return (
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          This page didn't load
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Something went wrong on our end. You can try refreshing or head back home.
+        </p>
+        {Boolean(error) && (
+          <div className="mt-4 rounded-md border border-destructive/20 bg-destructive/10 p-3 text-left font-mono text-xs text-destructive">
+            {error instanceof Error ? error.message : String(error)}
+          </div>
+        )}
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <button type="button"
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+          >
+            Try again
+          </button>
+          <a
+            href="/"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-accent"
+          >
+            Go home
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#ffffff" },
+      { title: "Storeverse" },
+      { name: "description", content: "Business apps for every trade" },
+            { property: "og:title", content: "Storeverse" },
+      { property: "og:description", content: "Business apps for every trade" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "manifest", href: "/storeverse.webmanifest" },
+      { rel:"apple-touch-icon",href:"/storeverse-192.png" },
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+    ],
+  }),
+  shellComponent: RootShell,
+  component: RootComponent,
+  notFoundComponent: NotFoundComponent,
+  errorComponent: ErrorComponent,
+});
+
+// Applies the saved role colour and dark mode before the first paint so pages never flash the wrong colour.
+
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+        <script src="/theme-boot.js" />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+  useEffect(()=>{if(import.meta.env.PROD && 'serviceWorker' in navigator)void navigator.serviceWorker.register('/worker.js').catch(()=>{});},[]);
+  useEffect(() => installInputModality(), []);
+  // Fade (no movement, so pinned bars never shift) when moving between areas: home, sign-in, a workspace.
+  const area = useRouterState({ select: s => s.location.pathname.split('/')[1] ?? '' });
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEnterOnChange(pageRef, area, { lift: false });
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <SessionProvider><ConfirmProvider><StepUpProvider><div ref={pageRef}><Outlet /></div><Toaster closeButton position="top-right" mobileOffset={{ top: "calc(var(--safe-top) + 0.5rem)", left: "0.5rem", right: "0.5rem" }} /></StepUpProvider></ConfirmProvider></SessionProvider>
+    </QueryClientProvider>
+  );
+}
