@@ -1,0 +1,4 @@
+# /etc/cron.d/storeverse-backup
+PGSERVICE=storeverse_backup
+BACKUP_DIR=/var/backups/storeverse
+15 2 * * * storeverse /bin/bash /opt/storeverse/ops/backup.sh

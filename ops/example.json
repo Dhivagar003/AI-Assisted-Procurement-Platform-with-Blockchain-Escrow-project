@@ -1,0 +1,142 @@
+[
+  {
+    "week": 1,
+    "vendor": "B",
+    "units": 5,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 2,
+    "vendor": "A",
+    "units": 6,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 3,
+    "vendor": "B",
+    "units": 7,
+    "pricePaise": 1200,
+    "onTime": false
+  },
+  {
+    "week": 4,
+    "vendor": "A",
+    "units": 8,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 5,
+    "vendor": "B",
+    "units": 9,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 6,
+    "vendor": "A",
+    "units": 10,
+    "pricePaise": 1200,
+    "onTime": false
+  },
+  {
+    "week": 7,
+    "vendor": "B",
+    "units": 11,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 8,
+    "vendor": "A",
+    "units": 12,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 9,
+    "vendor": "B",
+    "units": 13,
+    "pricePaise": 1200,
+    "onTime": false
+  },
+  {
+    "week": 10,
+    "vendor": "A",
+    "units": 14,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 11,
+    "vendor": "B",
+    "units": 15,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 12,
+    "vendor": "A",
+    "units": 16,
+    "pricePaise": 1200,
+    "onTime": false
+  },
+  {
+    "week": 13,
+    "vendor": "B",
+    "units": 17,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 14,
+    "vendor": "A",
+    "units": 18,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 15,
+    "vendor": "B",
+    "units": 19,
+    "pricePaise": 1200,
+    "onTime": false
+  },
+  {
+    "week": 16,
+    "vendor": "A",
+    "units": 20,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 17,
+    "vendor": "B",
+    "units": 21,
+    "pricePaise": 1200,
+    "onTime": true
+  },
+  {
+    "week": 18,
+    "vendor": "A",
+    "units": 22,
+    "pricePaise": 1200,
+    "onTime": false
+  },
+  {
+    "week": 19,
+    "vendor": "B",
+    "units": 23,
+    "pricePaise": 1900,
+    "onTime": true
+  },
+  {
+    "week": 20,
+    "vendor": "A",
+    "units": 24,
+    "pricePaise": 1900,
+    "onTime": true
+  }
+]

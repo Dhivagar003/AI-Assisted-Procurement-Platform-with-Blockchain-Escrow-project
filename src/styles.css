@@ -1,0 +1,569 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Motion: one set of curves for the whole app (see src/lib/motion.ts for the JS side). */
+@theme {
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Soft, quick settle for button release: a hint of overshoot without lingering. */
+  --ease-press: cubic-bezier(0.25, 1.2, 0.5, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-primary-glow: var(--primary-glow);
+  --color-role-tint: var(--role-tint);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-success: oklch(0.58 0.14 150);
+  --color-warning: oklch(0.68 0.15 70);
+  --color-info: oklch(0.58 0.14 245);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.24 0.015 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.015 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.015 260);
+  --primary: oklch(0.36 0.075 258);
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.52 0.11 250);
+  --secondary: oklch(0.96 0.006 260);
+  --secondary-foreground: oklch(0.36 0.075 258);
+  --muted: oklch(0.97 0.004 260);
+  --muted-foreground: oklch(0.50 0.015 260);
+  --accent: oklch(0.52 0.11 250);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.92 0.006 260);
+  --input: oklch(0.88 0.008 260);
+  --ring: oklch(0.36 0.075 258);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.98 0 0);
+  --sidebar-foreground: oklch(0.24 0.015 260);
+  --sidebar-primary: oklch(0.36 0.075 258);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.96 0.006 260);
+  --sidebar-accent-foreground: oklch(0.36 0.075 258);
+  --sidebar-border: oklch(0.92 0.006 260);
+  --sidebar-ring: oklch(0.36 0.075 258);
+}
+
+
+/* ---------- Role colour themes ----------
+ * One class sets every accent token. Applied on <html> (theme-*) after the role is picked or signed in,
+ * and on the home page wrapper (preview-*) while hovering a role card. */
+:root, .preview-neutral { --role-tint: oklch(0.97 0.008 255); }
+.theme-manager, .preview-manager {
+  --primary: oklch(0.46 0.17 270); --primary-glow: oklch(0.56 0.15 248); --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.52 0.14 245); --accent-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.02 270); --secondary-foreground: oklch(0.40 0.16 270);
+  --ring: oklch(0.46 0.17 270); --role-tint: oklch(0.955 0.035 265);
+  --chart-1: oklch(0.46 0.17 270); --chart-2: oklch(0.58 0.14 245); --chart-3: oklch(0.68 0.10 228); --chart-4: oklch(0.78 0.07 262); --chart-5: oklch(0.38 0.12 282);
+  --sidebar-primary: oklch(0.46 0.17 270); --sidebar-accent: oklch(0.955 0.02 270); --sidebar-accent-foreground: oklch(0.40 0.16 270); --sidebar-ring: oklch(0.46 0.17 270);
+}
+.theme-vendor, .preview-vendor {
+  --primary: oklch(0.50 0.12 162); --primary-glow: oklch(0.56 0.10 192); --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.52 0.09 195); --accent-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.025 165); --secondary-foreground: oklch(0.40 0.10 162);
+  --ring: oklch(0.50 0.12 162); --role-tint: oklch(0.955 0.04 168);
+  --chart-1: oklch(0.50 0.12 162); --chart-2: oklch(0.58 0.10 192); --chart-3: oklch(0.68 0.11 148); --chart-4: oklch(0.78 0.08 178); --chart-5: oklch(0.40 0.08 205);
+  --sidebar-primary: oklch(0.50 0.12 162); --sidebar-accent: oklch(0.955 0.025 165); --sidebar-accent-foreground: oklch(0.40 0.10 162); --sidebar-ring: oklch(0.50 0.12 162);
+}
+.theme-delivery, .preview-delivery {
+  --primary: oklch(0.55 0.16 45); --primary-glow: oklch(0.74 0.15 72); --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.62 0.15 60); --accent-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.03 65); --secondary-foreground: oklch(0.47 0.14 45);
+  --ring: oklch(0.55 0.16 45); --role-tint: oklch(0.96 0.045 70);
+  --chart-1: oklch(0.55 0.16 45); --chart-2: oklch(0.70 0.15 70); --chart-3: oklch(0.62 0.13 30); --chart-4: oklch(0.80 0.10 85); --chart-5: oklch(0.45 0.10 40);
+  --sidebar-primary: oklch(0.55 0.16 45); --sidebar-accent: oklch(0.96 0.03 65); --sidebar-accent-foreground: oklch(0.47 0.14 45); --sidebar-ring: oklch(0.55 0.16 45);
+}
+
+.theme-auditor, .preview-auditor {
+  --primary: oklch(0.42 0.035 245); --primary-glow: oklch(0.56 0.05 230); --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.50 0.045 225); --accent-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.008 245); --secondary-foreground: oklch(0.36 0.03 245);
+  --ring: oklch(0.42 0.035 245); --role-tint: oklch(0.955 0.012 240);
+  --chart-1: oklch(0.42 0.035 245); --chart-2: oklch(0.56 0.05 230); --chart-3: oklch(0.66 0.04 215); --chart-4: oklch(0.76 0.025 250); --chart-5: oklch(0.34 0.03 260);
+  --sidebar-primary: oklch(0.42 0.035 245); --sidebar-accent: oklch(0.95 0.008 245); --sidebar-accent-foreground: oklch(0.36 0.03 245); --sidebar-ring: oklch(0.42 0.035 245);
+}
+
+/* ---------- Dark mode (neutral dark base, softer role accents for contrast) ---------- */
+.dark {
+  --background: oklch(0.16 0.012 260);
+  --foreground: oklch(0.96 0.005 260);
+  --card: oklch(0.205 0.014 260);
+  --card-foreground: oklch(0.96 0.005 260);
+  --popover: oklch(0.205 0.014 260);
+  --popover-foreground: oklch(0.96 0.005 260);
+  --primary: oklch(0.86 0.03 255);
+  --primary-foreground: oklch(0.20 0.02 260);
+  --primary-glow: oklch(0.72 0.10 245);
+  --secondary: oklch(0.27 0.015 260);
+  --secondary-foreground: oklch(0.90 0.02 260);
+  --muted: oklch(0.25 0.012 260);
+  --muted-foreground: oklch(0.72 0.012 260);
+  --accent: oklch(0.72 0.10 245);
+  --accent-foreground: oklch(0.18 0.03 250);
+  --destructive: oklch(0.70 0.19 22);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.86 0.03 255);
+  --role-tint: oklch(0.22 0.02 260);
+  --sidebar: oklch(0.19 0.013 260);
+  --sidebar-foreground: oklch(0.96 0.005 260);
+  --sidebar-primary: oklch(0.86 0.03 255);
+  --sidebar-primary-foreground: oklch(0.20 0.02 260);
+  --sidebar-accent: oklch(0.27 0.015 260);
+  --sidebar-accent-foreground: oklch(0.96 0.005 260);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.86 0.03 255);
+}
+.dark.theme-manager, .dark .preview-manager {
+  --primary: oklch(0.74 0.12 268); --primary-foreground: oklch(0.18 0.04 270); --primary-glow: oklch(0.72 0.11 245);
+  --accent: oklch(0.72 0.11 245); --accent-foreground: oklch(0.18 0.04 250); --secondary: oklch(0.27 0.04 270); --secondary-foreground: oklch(0.88 0.06 268);
+  --ring: oklch(0.74 0.12 268); --role-tint: oklch(0.22 0.05 268); --sidebar-primary: oklch(0.74 0.12 268); --sidebar-accent: oklch(0.27 0.04 270);
+  --chart-1: oklch(0.74 0.12 268); --chart-2: oklch(0.70 0.11 245); --chart-3: oklch(0.78 0.08 228); --chart-4: oklch(0.62 0.12 275); --chart-5: oklch(0.84 0.05 262);
+}
+.dark.theme-auditor, .dark .preview-auditor {
+  --primary: oklch(0.80 0.035 240); --primary-foreground: oklch(0.18 0.02 245); --primary-glow: oklch(0.72 0.05 225);
+  --accent: oklch(0.72 0.05 225); --accent-foreground: oklch(0.18 0.02 225); --secondary: oklch(0.27 0.015 245); --secondary-foreground: oklch(0.88 0.02 240);
+  --ring: oklch(0.80 0.035 240); --role-tint: oklch(0.22 0.015 245); --sidebar-primary: oklch(0.80 0.035 240); --sidebar-accent: oklch(0.27 0.015 245);
+  --chart-1: oklch(0.80 0.035 240); --chart-2: oklch(0.72 0.05 225); --chart-3: oklch(0.66 0.04 215); --chart-4: oklch(0.60 0.03 250); --chart-5: oklch(0.86 0.02 240);
+}
+.dark.theme-vendor, .dark .preview-vendor {
+  --primary: oklch(0.76 0.12 162); --primary-foreground: oklch(0.18 0.04 162); --primary-glow: oklch(0.74 0.09 192);
+  --accent: oklch(0.74 0.09 192); --accent-foreground: oklch(0.18 0.03 192); --secondary: oklch(0.27 0.04 165); --secondary-foreground: oklch(0.88 0.06 162);
+  --ring: oklch(0.76 0.12 162); --role-tint: oklch(0.22 0.05 165); --sidebar-primary: oklch(0.76 0.12 162); --sidebar-accent: oklch(0.27 0.04 165);
+  --chart-1: oklch(0.76 0.12 162); --chart-2: oklch(0.72 0.09 192); --chart-3: oklch(0.80 0.10 148); --chart-4: oklch(0.62 0.10 175); --chart-5: oklch(0.86 0.05 190);
+}
+.dark.theme-delivery, .dark .preview-delivery {
+  --primary: oklch(0.79 0.14 65); --primary-foreground: oklch(0.20 0.05 50); --primary-glow: oklch(0.82 0.13 80);
+  --accent: oklch(0.76 0.14 55); --accent-foreground: oklch(0.20 0.05 50); --secondary: oklch(0.28 0.05 60); --secondary-foreground: oklch(0.90 0.07 70);
+  --ring: oklch(0.79 0.14 65); --role-tint: oklch(0.23 0.05 60); --sidebar-primary: oklch(0.79 0.14 65); --sidebar-accent: oklch(0.28 0.05 60);
+  --chart-1: oklch(0.79 0.14 65); --chart-2: oklch(0.72 0.15 45); --chart-3: oklch(0.84 0.10 85); --chart-4: oklch(0.66 0.13 35); --chart-5: oklch(0.88 0.06 75);
+}
+
+/* Smooth colour change (registered so the colour tokens themselves can animate). */
+@property --primary { syntax: '<color>'; inherits: true; initial-value: oklch(0.36 0.075 258); }
+@property --primary-glow { syntax: '<color>'; inherits: true; initial-value: oklch(0.52 0.11 250); }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: oklch(0.52 0.11 250); }
+@property --secondary { syntax: '<color>'; inherits: true; initial-value: oklch(0.96 0.006 260); }
+@property --ring { syntax: '<color>'; inherits: true; initial-value: oklch(0.36 0.075 258); }
+@property --role-tint { syntax: '<color>'; inherits: true; initial-value: oklch(0.97 0.008 255); }
+html, .role-transition {
+  transition: --primary .2s ease, --primary-glow .2s ease, --accent .2s ease, --secondary .2s ease, --ring .2s ease, --role-tint .2s ease, background-color .2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  html, .role-transition, .role-card, .role-card * { transition: none !important; animation: none !important; }
+}
+
+html[data-text-size='sm'] { font-size: 14px; }
+html[data-text-size='md'] { font-size: 16px; }
+html[data-text-size='lg'] { font-size: 18px; }
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  /* Every control eases between states (colour, border, shadow, press) instead of snapping.
+     Utility classes on a component still win over this. */
+  button, a[href], summary, label[for], [role='button'], [role='tab'], [role='menuitem'], [role='option'] {
+    /* Colours ease; the press itself springs back with a slight overshoot when released. */
+    transition: color .14s var(--ease-fluid), background-color .14s var(--ease-fluid), border-color .14s var(--ease-fluid),
+      outline-color .14s var(--ease-fluid), box-shadow .18s var(--ease-fluid), opacity .14s var(--ease-fluid), filter .12s var(--ease-fluid),
+      translate .18s var(--ease-fluid), transform .2s var(--ease-press), scale .2s var(--ease-press);
+  }
+  input, textarea, select {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 200ms; transition-timing-function: var(--ease-fluid);
+  }
+  /* Focus rings bloom in instead of popping. */
+  :focus-visible { animation: focus-bloom .22s var(--ease-fluid); }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@utility font-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; }
+@utility bg-hero {
+  background-color: var(--background);
+  background-image: radial-gradient(ellipse 60% 40% at 15% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%), radial-gradient(ellipse 50% 40% at 90% 10%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%);
+}
+@utility text-gradient {
+  background: linear-gradient(120deg, var(--primary), var(--primary-glow));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@utility shadow-glow { box-shadow: 0 20px 60px -20px color-mix(in oklab, var(--primary) 35%, transparent); }
+@utility card-premium {
+  display: block;
+  border-radius: calc(var(--radius) + 4px);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--card) 100%, transparent), color-mix(in oklab, var(--card) 70%, transparent));
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  @media (hover: hover) { &:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--primary) 50%, transparent); box-shadow: 0 20px 50px -25px color-mix(in oklab, var(--primary) 40%, transparent); } }
+}
+@utility btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9999px; font-weight: 600;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transition: transform .15s ease, box-shadow .15s ease;
+  @media (hover: hover) { &:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px var(--primary); } }
+  &:active { transform: scale(.97); }
+}
+@utility input-premium {
+  width: 100%; border-radius: var(--radius); border: 1px solid var(--input);
+  background: var(--background); padding: .8rem 1rem; color: var(--foreground); outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  &:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 20%, transparent); }
+}
+
+@utility highlight {
+  position: relative; white-space: nowrap; color: var(--foreground);
+  background: linear-gradient(transparent 60%, color-mix(in oklab, var(--accent) 35%, transparent) 60%, color-mix(in oklab, var(--accent) 35%, transparent) 92%, transparent 92%);
+}
+
+@utility bg-role-wash {
+  background-color: var(--background);
+  background-image: radial-gradient(ellipse 70% 50% at 20% 0%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%), radial-gradient(ellipse 50% 45% at 90% 10%, color-mix(in oklab, var(--primary-glow) 14%, transparent), transparent 70%);
+}
+@utility role-card {
+  position: relative; display: block; overflow: hidden;
+  border-radius: calc(var(--radius) + 6px); border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--card), color-mix(in oklab, var(--card) 85%, var(--role-tint)));
+  transition: transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease, box-shadow .2s ease;
+  &:focus-visible, &[data-previewing='true'] { transform: translateY(-6px); border-color: color-mix(in oklab, var(--primary) 60%, transparent); box-shadow: 0 30px 60px -28px color-mix(in oklab, var(--primary) 60%, transparent), 0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent); }
+  @media (hover: hover) { &:hover { transform: translateY(-6px); border-color: color-mix(in oklab, var(--primary) 60%, transparent); box-shadow: 0 30px 60px -28px color-mix(in oklab, var(--primary) 60%, transparent), 0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent); } &:hover::after { opacity: 1; } }
+  &::after { content: ''; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 120%; background: radial-gradient(closest-side, color-mix(in oklab, var(--primary-glow) 35%, transparent), transparent); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+  &:focus-visible::after, &[data-previewing='true']::after { opacity: 1; }
+  &:active { transform: scale(.98); }
+}
+@utility role-badge {
+  display: inline-flex; align-items: center; gap: .375rem; border-radius: 9999px; padding: .25rem .75rem; font-size: .75rem; font-weight: 700;
+  background: color-mix(in oklab, var(--primary) 12%, transparent); color: var(--primary);
+}
+
+/* Floating AI assistant button: sits above the phone bottom navigation. */
+@utility assistant-fab {
+  position: fixed; z-index: 40;
+  right: calc(1rem + var(--safe-right, 0px)); bottom: calc(1rem + var(--bottom-nav-h, 0px) + var(--safe-bottom, 0px));
+  display: inline-flex; align-items: center; gap: .5rem; border-radius: 9999px; padding: .75rem 1.1rem;
+  font-weight: 700; font-size: .875rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-glow)); color: var(--primary-foreground);
+  box-shadow: 0 18px 40px -16px color-mix(in oklab, var(--primary) 70%, transparent), 0 0 0 1px color-mix(in oklab, var(--primary-foreground) 15%, transparent) inset;
+  transition: transform .18s ease, box-shadow .18s ease;
+  @media (hover: hover) { &:hover { transform: translateY(-2px); } }
+  &:active { transform: scale(.96); }
+  &:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+}
+/* Masked document preview until the owner reveals it. */
+@utility proof-masked { filter: blur(14px) saturate(.4); transform: scale(1.08); }
+@utility typing-dot {
+  width: .4rem; height: .4rem; border-radius: 9999px; background: var(--muted-foreground);
+  animation: typing-bounce 1.1s infinite ease-in-out;
+  @media (prefers-reduced-motion: reduce) { animation: none; opacity: .6; }
+}
+@utility mic-live {
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--destructive) 55%, transparent);
+  animation: mic-pulse 1.4s infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@keyframes typing-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .45; } 40% { transform: translateY(-4px); opacity: 1; } }
+@keyframes mic-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--destructive) 55%, transparent); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* Map markers (Leaflet) */
+.map-pin { display: flex; flex-direction: column; align-items: center; transform: translateY(-4px); }
+.map-pin__dot { width: 16px; height: 16px; border-radius: 9999px; border: 2px solid var(--card); box-shadow: 0 4px 12px -2px color-mix(in oklab, var(--foreground) 35%, transparent); }
+.map-pin__label { margin-top: 2px; white-space: nowrap; border-radius: 6px; background: var(--card); color: var(--foreground); padding: 1px 6px; font: 600 10px/1.4 var(--font-sans); box-shadow: 0 2px 6px -2px color-mix(in oklab, var(--foreground) 30%, transparent); }
+.map-pin__live { margin-left: 4px; color: var(--color-success); }
+.map-pin--vendor .map-pin__dot { background: var(--accent); }
+.map-pin--partner .map-pin__dot { background: var(--color-success); }
+.map-pin--pickup .map-pin__dot { background: var(--primary); }
+.map-pin--drop .map-pin__dot { background: var(--destructive); }
+.map-pin--me .map-pin__dot { background: var(--primary); outline: 6px solid color-mix(in oklab, var(--primary) 25%, transparent); }
+.leaflet-container { font-family: var(--font-sans); background: var(--muted); }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .print-sheet { box-shadow: none !important; border: none !important; }
+  body:has(.print-only-sheet) * { visibility: hidden; }
+  body:has(.print-only-sheet) .print-only-sheet, body:has(.print-only-sheet) .print-only-sheet * { visibility: visible; }
+  .print-only-sheet { position: fixed; inset: 0; max-height: none !important; overflow: visible !important; transform: none !important; }
+}
+
+/* =====================================================================
+ * Responsive + input-method layer
+ * Breakpoints: phone < 640px (Tailwind max-sm), tablet 640–1023px (sm..lg), desktop >= 1024px (lg).
+ * Input rules key off media features (any-pointer / hover), never the user agent, so hybrid devices
+ * (touch laptops, tablets with keyboards) get tap-sized targets AND visible focus rings.
+ * The rules below are intentionally unlayered so they win over utility classes on touch screens.
+ * ===================================================================== */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --shell-header-h: 3.5rem;
+  --bottom-nav-h: 0px;
+  --page-pad: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+}
+@media (max-width: 639.98px) {
+  .has-bottom-nav { --bottom-nav-h: calc(4rem + var(--safe-bottom)); }
+}
+
+/* Remove the tap delay and the grey tap flash; keep pinch-zoom. */
+a, button, input, select, textarea, label, summary, [role='button'], [role='tab'], [role='switch'], [role='checkbox'], [role='menuitem'], [role='option'] {
+  touch-action: manipulation;
+}
+/* Instant pressed feedback for every tap or click. */
+button:not(:disabled):active, [role='button']:not([aria-disabled='true']):active, a[href]:active {
+  transform: scale(0.96);
+  filter: brightness(0.96);
+  /* Press in instantly; the release uses the short, soft spring from the base layer. */
+  transition-duration: 50ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0.4, 1);
+}
+[data-no-press]:active, .leaflet-container *:active, [role='checkbox']:active, [role='switch']:active, [role='radio']:active { transform: none; filter: none; }
+
+/* ---- Touch: 44px targets, 48px inputs, 16px text (no iOS zoom), hover-free ---- */
+@media (any-pointer: coarse) {
+  button:not([role='checkbox']):not([role='switch']):not([role='radio']):not([data-compact-tap]):not([data-close-button]),
+  [role='button']:not([data-compact-tap]), [role='tab'], [role='menuitem'], [role='menuitemradio'], [role='menuitemcheckbox'], [role='option'], summary, select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']), select {
+    min-height: 48px;
+    font-size: max(16px, 1rem) !important;
+  }
+  textarea { font-size: max(16px, 1rem) !important; }
+  /* Small controls keep their look but get a 44px invisible hit area. */
+  [role='checkbox'], [role='switch'], [role='radio'] { position: relative; }
+  [role='checkbox']::after, [role='radio']::after { content: ''; position: absolute; inset: -14px; }
+  [role='switch']::after { content: ''; position: absolute; inset: -12px -6px; }
+  [data-close-button]::after { content: ''; position: absolute; inset: -12px; }
+  input[type='checkbox'], input[type='radio'] { width: 1.375rem; height: 1.375rem; }
+  /* Hover reveals become always-visible. */
+  .reveal-on-hover { opacity: 1 !important; }
+}
+
+/* ---- Precise pointer + hover: dense spacing, keyboard hints ---- */
+.kbd-hint { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .kbd-hint { display: inline-flex; }
+  .stack-table tbody tr:hover { background: color-mix(in oklab, var(--secondary) 45%, transparent); }
+}
+html[data-input='touch'] .kbd-hint { display: none; }
+
+/* ---- Skip link ---- */
+.skip-link {
+  position: fixed; left: 1rem; top: calc(var(--safe-top) + .5rem); z-index: 100;
+  transform: translateY(-200%); border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground);
+  padding: .75rem 1rem; font-weight: 700; transition: transform .15s ease;
+}
+.skip-link:focus, .skip-link:focus-visible { transform: none; }
+
+/* ---- Fluid helpers ---- */
+@utility grid-tiles {
+  display: grid; gap: clamp(.75rem, .5rem + 1vw, 1rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tile-min, 10rem)), 1fr));
+}
+@utility text-fluid-title { font-size: clamp(1.375rem, 1.05rem + 1.3vw, 1.75rem); line-height: 1.15; }
+@utility text-fluid-stat { font-size: clamp(1.25rem, 0.9rem + 6cqi, 1.75rem); line-height: 1.1; }
+@utility page-pad { padding: var(--page-pad); }
+@utility snap-row {
+  display: flex; gap: .5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar { display: none; }
+  & > * { scroll-snap-align: start; flex-shrink: 0; }
+}
+
+/* ---- Sticky form action bar (phone): sits above the bottom navigation ---- */
+@utility form-actionbar {
+  @media (max-width: 639.98px) {
+    position: sticky; bottom: var(--bottom-nav-h, 0px); z-index: 20;
+    margin-inline: -.75rem; padding: .75rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: color-mix(in oklab, var(--background) 92%, transparent); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* ---- Responsive tables: real table when there is room, stacked label/value cards when not ---- */
+.stack-table { container-type: inline-size; }
+.stack-table__scroll { overflow-x: auto; }
+.stack-table td.num, .stack-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+@container (min-width: 46rem) {
+  .stack-table__scroll { overflow: visible; }
+  .stack-table thead th { position: sticky; top: calc(var(--shell-header-h) + var(--safe-top)); z-index: 5; background: var(--card); }
+}
+@container (max-width: 39.99rem) {
+  .stack-table table { min-width: 0 !important; display: block; }
+  .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .stack-table tbody { display: grid; gap: .75rem; padding: .75rem; }
+  .stack-table tbody tr { display: grid; gap: .25rem; border: 1px solid var(--border) !important; border-radius: var(--radius); background: var(--card); padding: .75rem 1rem; }
+  .stack-table tbody td { display: grid; grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr); align-items: center; gap: .75rem; padding: .25rem 0 !important; border: 0 !important; max-width: none !important; white-space: normal !important; text-align: left !important; background: transparent !important; }
+  .stack-table tbody td::before { content: attr(data-label); font-size: .75rem; font-weight: 600; color: var(--muted-foreground); }
+  .stack-table tbody td[data-label=''], .stack-table tbody td:not([data-label]) { grid-template-columns: minmax(0, 1fr); }
+  .stack-table tbody td[data-label='']::before, .stack-table tbody td:not([data-label])::before { display: none; }
+  .stack-table tbody td[data-primary-action] { grid-template-columns: minmax(0, 1fr); justify-items: start; padding-top: .5rem !important; }
+  .stack-table tbody td[data-primary-action]::before { display: none; }
+  .stack-table tbody td[colspan] { grid-template-columns: minmax(0, 1fr); text-align: center !important; }
+  .stack-table tbody td[colspan]::before { display: none; }
+  .stack-table tbody td[rowspan] { order: -1; }
+  .stack-table tbody tr:has(td[colspan]) { border-style: dashed !important; }
+}
+
+/* ---- Bottom sheets (phone dialogs) ---- */
+.sheet-handle { touch-action: none; cursor: grab; }
+
+/* ---- Bottom navigation ---- */
+.bottom-nav { padding-bottom: var(--safe-bottom); padding-left: var(--safe-left); padding-right: var(--safe-right); }
+
+/* ---- Map: cooperative gestures hint ---- */
+.map-gesture-hint { opacity: 0; transition: opacity .15s ease; pointer-events: none; }
+.map-gesture-hint[data-show='true'] { opacity: 1; }
+@media (any-pointer: coarse) {
+  .leaflet-touch .leaflet-bar a { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 20px !important; }
+}
+@container (max-width: 39.99rem) {
+  .stack-table__scroll { border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
+  .stack-table tbody { padding: 0; }
+}
+@media print { main { container-type: normal !important; } }
+@container (max-width: 39.99rem) {
+  .stack-table tbody td > * { justify-self: start; max-width: 100%; }
+}
+@container (min-width: 46rem) {
+  .stack-table thead tr:first-child th:first-child { border-top-left-radius: calc(var(--radius) + 3px); }
+  .stack-table thead tr:first-child th:last-child { border-top-right-radius: calc(var(--radius) + 3px); }
+}
+
+
+/* =====================================================================
+ * Motion layer — press feedback, hover lift, sliding selection pills, panel and sheet motion.
+ * Unlayered on purpose (wins over utilities), like the input-method layer above.
+ * ===================================================================== */
+@keyframes focus-bloom { from { outline-offset: 6px; outline-color: transparent; } }
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes fade-in-soft { from { opacity: 0; } }
+
+/* Gentle hover lift for icon buttons and chips (mouse only; never on touch, so nothing sticks). */
+@utility lift {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled):not([aria-disabled='true']) { translate: 0 -2px; box-shadow: 0 8px 18px -10px color-mix(in oklab, var(--foreground) 40%, transparent); }
+  }
+}
+/* Bouncy press for counters and toggles: deeper press, springy release. */
+[data-bounce] { transition-timing-function: var(--ease-spring); transition-duration: 220ms; }
+[data-bounce]:not(:disabled):active { transform: scale(0.92); transition-duration: 50ms; }
+
+/* Sliding selection pill for tab lists and segmented button groups. */
+.has-indicator { position: relative; }
+.has-indicator > :not(.slide-indicator) { position: relative; z-index: 1; }
+.has-indicator[data-indicator-ready] > :is([data-state='active'], [aria-pressed='true'], [aria-selected='true']):not(.slide-indicator) { background-color: transparent; box-shadow: none; }
+.slide-indicator { z-index: 0; will-change: transform; }
+.slide-indicator--animate { transition: transform .34s var(--ease-fluid), width .34s var(--ease-fluid), height .34s var(--ease-fluid), opacity .2s ease; }
+/* Segmented groups that are not Radix tabs: the pill uses the selected-option colour. */
+.segment-pill { background: var(--secondary); }
+
+/* Tab panels dissolve in when selected. */
+.tab-panel[data-state='active'] { animation: panel-in .28s var(--ease-fluid) backwards; }
+
+/* Reduced motion: no movement anywhere, only quick fades. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-property: color, background-color, border-color, outline-color, opacity, box-shadow !important;
+    transition-duration: .12s !important;
+    --tw-enter-translate-x: 0 !important; --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important; --tw-exit-translate-y: 0 !important;
+    --tw-enter-scale: 1 !important; --tw-exit-scale: 1 !important;
+    --tw-enter-rotate: 0 !important; --tw-exit-rotate: 0 !important;
+  }
+  button:active, [role='button']:active, a[href]:active, [data-bounce]:active { transform: none !important; filter: none !important; }
+  .lift:hover { translate: none !important; }
+  .tab-panel[data-state='active'] { animation: fade-in-soft .16s ease backwards; }
+  :focus-visible { animation: none; }
+  .animate-bounce, .animate-ping, .animate-pulse { animation: none !important; }
+  .role-card:hover, .card-premium:hover, .btn-primary:hover, .assistant-fab:hover { transform: none !important; }
+}
+
+/* Menus, popovers and tooltips open with the same soft curve as the rest of the app. */
+[data-radix-popper-content-wrapper] > [data-state] { --tw-duration: 180ms; --tw-ease: var(--ease-fluid); }
+[data-radix-popper-content-wrapper] > [data-state='closed'] { --tw-duration: 120ms; }

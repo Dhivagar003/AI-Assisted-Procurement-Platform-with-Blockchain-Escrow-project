@@ -1,0 +1,1 @@
+comment on schema public is 'Storeverse B2B procurement and escrow platform';

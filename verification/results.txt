@@ -1,0 +1,108 @@
+Wallet release. Local tests with embedded PostgreSQL, Hardhat and simulated accounts. No live services.
+
+Running --test --test-concurrency=1 chain/test.mjs chain/trips.test.mjs ops/operations.test.mjs chain/checkout.test.mjs chain/pickup-priority.test.mjs verification/workflow.mjs
+✔ checkout, confirmation, vendor transfer and replay protection (6635.007536ms)
+✔ dispute, refund, balance limit and identity check (3929.38099ms)
+✔ OTP confirmation without GPS and two approvals for vendor (5096.948979ms)
+✔ broadcast across distances, individual rejection and new arrivals (2430.627052ms)
+✔ open request survives days without a response (1983.12464ms)
+✔ split payout, tracking views, proof, reassign, audit, feedback and no duplicate release (7326.985694ms)
+✔ two matching refund votes after delivery restore full allowance with no partner credit (7006.891262ms)
+25 simultaneous local inbox reads, milliseconds p50 448 p95 821
+✔ parallel partner inbox load with one exclusive winner (4890.451599ms)
+✔ Local journal links escrow to dispatch, handovers and disputes without secrets (3.382732ms)
+✔ wallet accounts are isolated even with injected invoice labels (1090.783573ms)
+✔ 50, 60, 70, 100 and 500 km all get exclusive sequential priority (1.280078ms)
+✔ single far-away partner is eligible (0.119418ms)
+✔ decline immediately advances; a nearer new arrival waits until current turn ends (0.155192ms)
+✔ busy, stale, vendor, manager and invalid positions do not outrank available partners (0.197925ms)
+✔ no usable location permits existing unranked fallback (0.257804ms)
+✔ large eligible queue preserves priority without a global pending deadline (4.888597ms)
+✔ production demo default and old config provide at least 30 minutes (0.123504ms)
+✔ three-minute GPS expiry does not shorten 30-minute response or destroy queue (0.320428ms)
+✔ explicit offline withdrawal advances immediately, even without a new GPS reading (0.192917ms)
+✔ pending order finds newly online distant partner after all prior offers expire (0.289382ms)
+✔ no GPS candidates receive sequential 30-minute turns; pending search resumes (0.277895ms)
+✔ known distance ranks before unknown; a stale online heartbeat cannot start a new turn (0.145637ms)
+✔ positive deposit with manager, vendor and timestamp (206.704132ms)
+✔ invalid deposits (185.464992ms)
+✔ duplicate deposit (196.099512ms)
+✔ unapproved checkpoints and broken links (133.896409ms)
+✔ cannot renounce arbitration (83.859872ms)
+✔ manager cannot release before code (251.342693ms)
+✔ vendor, stranger and arbiter cannot release (299.209996ms)
+✔ manager cannot resolve a dispute (265.813776ms)
+✔ vendor callback cannot pay twice (444.393887ms)
+✔ verified delivery and replay (761.251589ms)
+✔ early code and replay (772.713313ms)
+✔ arbiter refund and replay (700.466348ms)
+✔ arbiter release and replay (775.6498ms)
+✔ payment mismatch and ledger tampering (107.283618ms)
+✔ cash on delivery is only anchored (268.546461ms)
+✔ standalone checkpoint accepts verified digest, rejects invalid source, replay and other publishers (401.625183ms)
+✔ restart restores active trip, excludes location and archives after a node reset (1156.394036ms)
+✔ Journal rejects updates and detects modified event data (3.559715ms)
+✔ settlement plan rejects mismatches and requires verified recipients (1.685752ms)
+✔ concurrent sandbox retries reconcile distinct transfers once per key (0.667124ms)
+✔ GST sandbox rejects mismatched totals and cannot register a live invoice (0.320487ms)
+✔ offline checkout deployment and reviewer transaction preparation (868.630677ms)
+✔ mobile source parses and platform manifests are present (67.833569ms)
+✔ test payout adapter rejects live keys and verifies external receipt amounts (2.385034ms)
+✔ Sealed bid window, duplicate prevention and verified reveal (26.869611ms)
+✔ Demo rider can go online without documents or a location and stays unverified (8.075935ms)
+✔ Request to simulated UPI approval, role checks, location and release (123.106343ms)
+✔ Undelivered dispute waits 24 hours and schedules refund once (30.824968ms)
+4120388 price_commitment 0x9feb9b40afb195cc65411f720aaaea20e38e5093352cab1ea1c3c08202630401
+4120389 invoice_approved 0x3718a7bd760520f45a3d322e8c5b7b7ba4c066161e19f8c7be88b44b97184671
+4120390 escrow_locked 0x4cdb14cb46e90f8c8c2dec9655f7a24993598f2c535108f3c35e1db661ce1d33
+4120391 delivery_completed 0xfc8b27a1654f4369903076a21f7953104e6c3db1e7db19fcc8cdac0f48bef904
+4120392 escrow_released 0xe1d6d4708fc4e283b133fe972c81f281f4047861eacdce8767b33db5eb176f9d
+4120393 price_commitment 0x9e12ecafa77a3d9cbb96e1d1fcfaad1cb3374c0d1255c903c00edd154b1b8d83
+4120394 invoice_approved 0xef84dc40a57fedb4c19532ad6c4864036a5dc1ddf736fa37850b34cf033c1fbd
+4120395 escrow_locked 0x2f308de091144679206609a38fffc2df2ca3fbaf8ec50f708939921b382fad34
+4120396 escrow_disputed 0x31065514f70e278176356c10e9539523d7d42d32a035957242c88707c41a70b7
+4120397 escrow_refunded 0x4f1f846cfb18d8376b7b15a37a849ef2d7d1cdf91229377898cfa1de3fc164a2
+✔ SQL ledger integrity, Hardhat reconciliation and restart replay (1775.935738ms)
+✔ Audit upgrade keeps linked payment and handover events and intact hashes (3.201293ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54700.010684
+
+Running chain/gas.mjs
+Base Storeverse contract, local gas units per receipt. Separate authorization transactions excluded.
+released deployment 1860558 0x5eddc00b498f10a9e9c69bf4f06800dd19dc47e3f402cee86ad1d173e77b4bc2
+released escrow_locked 171808 0x8fdfa9eb464ec8df5a9a8cb21dfd5ae12c306c22b8d37b2c689475dee6a2442c
+released delivery_completed 45829 0x448771dd7abc7036e2145795a16151e192ffece24f8dcf4dbaf741e2f28c6aa3
+released escrow_released 64700 0x4598586d49bca512a1ef9a435c9b4236cbc643369018a1dc9d14c98733d908bc
+refunded escrow_locked 171808 0xa7af3cec1b3dda90ce5209e69de3027815c2d19d6061eb72dc346fe143955372
+refunded escrow_disputed 47812 0x9a34b66b24eaef48637a6f72a6fac12c29ee4ea16d752e9951dd2c8e84a6a020
+refunded escrow_refunded 64146 0xb9fa3428c524bca67b96a36352208e2d8e520ef6a9f3873561144b99dec70bb3
+
+Running node_modules/vitest/vitest.mjs run --maxWorkers=4
+
+ RUN  v4.1.12 Storeverse-Hybrid
+
+
+ Test Files  31 passed (31)
+      Tests  165 passed (165)
+   Start at  04:47:08
+   Duration  10.68s (transform 3.03s, setup 1.55s, import 8.10s, tests 11.59s, environment 9.23s)
+
+
+Running node_modules/typescript/bin/tsc --noEmit
+
+Production build passed. Additional my-wallet.test.tsx run below.
+
+ RUN  v4.1.12 Storeverse-Hybrid
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:47:26
+   Duration  1.08s (transform 86ms, setup 75ms, import 376ms, tests 83ms, environment 307ms)
+
